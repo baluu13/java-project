@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ShoppingCart, Hexagon } from 'lucide-react';
@@ -33,6 +32,9 @@ const Header = () => {
         </div>
         
         <div className="flex items-center gap-6">
+          <Link to="/buy-sell" className="hover:text-nerdix-lightBlue transition-colors">
+            Buy & Sell
+          </Link>
           <Link to="/account" className="hover:text-nerdix-lightBlue transition-colors">
             Account
           </Link>

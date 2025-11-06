@@ -15,6 +15,7 @@ import AboutPage from "./pages/AboutPage";
 import CustomerServicePage from "./pages/CustomerServicePage";
 import SignInPage from "./pages/SignInPage";
 import WishlistPage from "./pages/WishlistPage";
+import BuySellPage from "./pages/BuySellPage";
 
 const queryClient = new QueryClient();
 
@@ -34,22 +35,24 @@ const App = () => (
           {/* Account Routes */}
           <Route path="/account" element={<AccountPage />} />
           <Route path="/signin" element={<SignInPage />} />
+          <Route path="/account/profile" element={<AccountPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/deals" element={<ProductsPage />} />
+          <Route path="/buy-sell" element={<BuySellPage />} />
           
           {/* About Section Routes */}
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/about/story" element={<AboutPage defaultTab="story" />} />
-          <Route path="/about/careers" element={<AboutPage defaultTab="careers" />} />
-          <Route path="/about/press" element={<AboutPage defaultTab="press" />} />
-          <Route path="/about/blog" element={<AboutPage defaultTab="blog" />} />
+          <Route path="/about/story" element={<AboutPage />} />
+          <Route path="/about/careers" element={<AboutPage />} />
+          <Route path="/about/press" element={<AboutPage />} />
+          <Route path="/about/blog" element={<AboutPage />} />
           
           {/* Customer Service Routes */}
-          <Route path="/contact" element={<CustomerServicePage defaultTab="contact" />} />
-          <Route path="/faqs" element={<CustomerServicePage defaultTab="faq" />} />
-          <Route path="/shipping" element={<CustomerServicePage defaultTab="shipping" />} />
-          <Route path="/orders/status" element={<CustomerServicePage defaultTab="order" />} />
+          <Route path="/contact" element={<CustomerServicePage />} />
+          <Route path="/faqs" element={<CustomerServicePage />} />
+          <Route path="/shipping" element={<CustomerServicePage />} />
+          <Route path="/orders/status" element={<CustomerServicePage />} />
           
           {/* Redirects for better UX */}
           <Route path="/careers" element={<Navigate to="/about/careers" replace />} />

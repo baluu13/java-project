@@ -31,14 +31,6 @@ const accountCards: AccountCard[] = [
     link: '/account/security'
   },
   {
-    id: 'wishlist',
-    title: 'My Wishlist',
-    description: 'View and manage your saved items',
-    icon: '❤️',
-    action: 'View Wishlist',
-    link: '/account/wishlist'
-  },
-  {
     id: 'addresses',
     title: 'Your Addresses',
     description: 'Manage your delivery addresses',
@@ -133,14 +125,6 @@ const AccountPage: React.FC = () => {
                     <p>Your account is currently secured with password protection.</p>
                     <Button className="bg-nerdix-blue hover:bg-nerdix-hoverBlue text-white">
                       Update Password
-                    </Button>
-                  </>
-                )}
-                {activePage === 'wishlist' && (
-                  <>
-                    <p>You haven't added any items to your wishlist yet.</p>
-                    <Button className="bg-nerdix-blue hover:bg-nerdix-hoverBlue text-white">
-                      Start Shopping
                     </Button>
                   </>
                 )}

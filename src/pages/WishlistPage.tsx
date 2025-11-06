@@ -2,85 +2,67 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import Button from '@/components/ui/Button';
+import { Button } from "@/components/ui/button";
 
-// Mock wishlist data
-const wishlistItems = [
-  {
-    id: 1,
-    name: 'Smart Laptop',
-    price: 999.99,
-    image: '/images/laptop.jpeg',
-    inStock: true
-  },
-  {
-    id: 2,
-    name: 'Latest Smartphone',
-    price: 699.99,
-    image: '/images/phone.jpeg',
-    inStock: true
-  },
-  {
-    id: 3,
-    name: 'Wireless Headphones',
-    price: 149.99,
-    image: '/images/headphones.jpg',
-    inStock: false
-  }
-];
+const WishlistPage = () => {
+  // Mock wishlist items - replace with actual data later
+  const wishlistItems = [
+    {
+      id: 1,
+      name: "Gaming Laptop Pro X",
+      price: 1299.99,
+      image: "https://placehold.co/200x200",
+      category: "Electronics"
+    },
+    {
+      id: 2,
+      name: "Wireless Gaming Mouse",
+      price: 79.99,
+      image: "https://placehold.co/200x200",
+      category: "Accessories"
+    },
+    {
+      id: 3,
+      name: "Mechanical Keyboard RGB",
+      price: 149.99,
+      image: "https://placehold.co/200x200",
+      category: "Accessories"
+    }
+  ];
 
-const WishlistPage: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
-      
-      <main className="flex-grow py-12 px-4">
+      <main className="flex-grow container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-3xl font-bold mb-8">My Wishlist</h1>
-          
+          <h1 className="text-3xl font-bold text-nerdix-blue mb-6 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-20 after:h-1 after:bg-nerdix-accent after:rounded">
+            My Wishlist
+          </h1>
+
           {wishlistItems.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {wishlistItems.map((item) => (
-                <div key={item.id} className="bg-white rounded-lg shadow-md overflow-hidden">
-                  <div className="aspect-square relative">
+                <div key={item.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                  <div className="relative">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-48 object-cover"
                     />
-                    <button
-                      className="absolute top-2 right-2 p-2 bg-white rounded-full shadow-md hover:bg-gray-100"
-                      aria-label="Remove from wishlist"
-                    >
-                      <svg
-                        className="w-5 h-5 text-gray-600"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M6 18L18 6M6 6l12 12"
-                        />
+                    <button className="absolute top-2 right-2 p-2 bg-white rounded-full shadow-md hover:bg-gray-100">
+                      <svg className="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
                       </svg>
                     </button>
                   </div>
-                  
-                  <div className="p-4">
-                    <h3 className="font-semibold text-lg mb-2">{item.name}</h3>
-                    <p className="text-[#2196F3] font-bold mb-4">${item.price.toFixed(2)}</p>
-                    
-                    <div className="space-y-2">
-                      <Button className="w-full">
-                        {item.inStock ? 'Add to Cart' : 'Out of Stock'}
+                  <div className="p-6">
+                    <div className="text-sm text-gray-500 mb-2">{item.category}</div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.name}</h3>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xl font-bold text-nerdix-blue">${item.price}</span>
+                      <Button className="bg-nerdix-blue hover:bg-nerdix-hoverBlue text-white">
+                        Add to Cart
                       </Button>
-                      {!item.inStock && (
-                        <Button className="w-full bg-gray-100 text-gray-600 hover:bg-gray-200">
-                          Notify When Available
-                        </Button>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -88,33 +70,18 @@ const WishlistPage: React.FC = () => {
             </div>
           ) : (
             <div className="text-center py-12">
-              <div className="w-24 h-24 mx-auto mb-4 text-gray-400">
-                <svg
-                  className="w-full h-full"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                  />
-                </svg>
-              </div>
-              <h2 className="text-2xl font-semibold mb-2">Your wishlist is empty</h2>
-              <p className="text-gray-600 mb-6">
-                Save items you like by clicking the heart icon
-              </p>
+              <div className="text-6xl mb-4">❤️</div>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-2">Your wishlist is empty</h2>
+              <p className="text-gray-600 mb-6">Start adding items to your wishlist to keep track of your favorite products</p>
               <Link to="/products">
-                <Button>Start Shopping</Button>
+                <Button className="bg-nerdix-blue hover:bg-nerdix-hoverBlue text-white">
+                  Browse Products
+                </Button>
               </Link>
             </div>
           )}
         </div>
       </main>
-
       <Footer />
     </div>
   );
